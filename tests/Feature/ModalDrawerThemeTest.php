@@ -29,7 +29,7 @@ test('modal and drawer shells support light mode surfaces', function (string $co
     ],
     'create task modal' => [
         CreateTaskModal::class,
-        'relative w-full max-w-lg rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-[#283239] dark:bg-[#1c2630]',
+        'relative w-full max-w-xl rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-[#283239] dark:bg-[#101a22]',
     ],
     'edit project modal' => [
         EditProjectModal::class,
