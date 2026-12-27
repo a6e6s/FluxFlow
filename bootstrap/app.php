@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\AuthenticateApiKey;
 use App\Http\Middleware\SetLocale;
+use App\Models\Attachment;
 use App\Models\Project;
 use App\Models\Task;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -38,6 +39,7 @@ return Application::configure(basePath: dirname(__DIR__))
             $message = match ($exception->getModel()) {
                 Project::class => 'Project not found.',
                 Task::class => 'Task not found.',
+                Attachment::class => 'Attachment not found.',
                 default => 'Resource not found.',
             };
 
@@ -56,6 +58,7 @@ return Application::configure(basePath: dirname(__DIR__))
             $message = match (true) {
                 $previous instanceof ModelNotFoundException && $previous->getModel() === Project::class => 'Project not found.',
                 $previous instanceof ModelNotFoundException && $previous->getModel() === Task::class => 'Task not found.',
+                $previous instanceof ModelNotFoundException && $previous->getModel() === Attachment::class => 'Attachment not found.',
                 default => 'Resource not found.',
             };
 
